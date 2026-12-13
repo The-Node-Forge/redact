@@ -4,10 +4,8 @@ description: A detailed changelog.
 sidebar_position: 5
 ---
 
-### v1.0.0 - YYYY-MM-DD
+### v0.1.0 - 2026-12-13
 
-- Initial release
-
-### v1.0.1 - YYYY-MM-DD
-
-- Bug fix
+- Initial release: `redact`, `redactString`, `createRedactor`
+- Key, path and value-pattern redaction with optional PII detection
+- pino and winston adapters

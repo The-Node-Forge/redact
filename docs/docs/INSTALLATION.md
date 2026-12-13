@@ -6,13 +6,14 @@ sidebar_position: 2
 
 ### Prerequisites
 
-- Node.js version X.X.X
-- npm or yarn
+- Node.js 22 or later
 
-### Installation Steps
+### Install
 
 ```sh
-npm install package-name
+npm install @the-node-forge/redact
 ```
 
-For more details, see [USAGE.md](USAGE.md).
+The pino and winston adapters have no extra dependencies; install the logger you use.
+
+For examples, see [Usage](USAGE.md).

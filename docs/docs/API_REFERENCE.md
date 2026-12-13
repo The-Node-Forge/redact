@@ -1,42 +1,42 @@
 ---
 title: API Reference
-description: API parameters, returns, examples.
+description: Functions and options.
 sidebar_position: 4
 ---
 
-### `functionName(param1, param2)`
+### `redact(value, options?)`
 
-Description of function.
+Returns a redacted deep copy of `value`. Strings in, strings out.
 
-**Parameters:**
+### `redactString(value, options?)`
 
-- `param1` - Type - Description
-- `param2` - Type - Description
+Redacts secrets found inside one string.
 
-**Returns:**
+### `createRedactor(options?)`
 
-- Return Type - Description
+Compiles the options once and returns `redactor(value)` with a
+`redactor.string(value)` method.
 
-**Examples:**
+### `pinoRedact(options?)` from `@the-node-forge/redact/pino`
 
-```js
-functionName(arg1, arg2);
-```
+Returns `{ formatters, hooks }` to spread into `pino()` options.
 
-```js
-const { greet } = require('./packageName');
+### `winstonRedact(options?)` from `@the-node-forge/redact/winston`
 
-console.log(greet('Charlie')); // Output: Hello, Charlie!
-```
+Returns a winston format. Put it first in `format.combine()`.
 
-```js
-import React from 'react';
-import { greet } from './packageName';
+### Options
 
-const Greeting: React.FC<{ name: string }> = ({ name }) => {
-  return <h1>{greet(name)}</h1>;
-};
+| Option     | Default                | Description                                                              |
+| ---------- | ---------------------- | ------------------------------------------------------------------------ |
+| `keys`     | `[]`                   | Extra sensitive keys (strings or regexes).                               |
+| `allow`    | `[]`                   | Default keys to stop redacting.                                          |
+| `paths`    | `[]`                   | Dot paths to redact; `*` matches one segment.                            |
+| `detect`   | `['secrets', 'cards']` | String patterns: `secrets`, `cards`, `email`, `ssn`, `ip`, or `false`.   |
+| `patterns` | `[]`                   | Extra regexes to redact inside strings.                                  |
+| `censor`   | `'[REDACTED]'`         | Replacement string, or `(value, { key, path, pattern }) => replacement`. |
+| `maxDepth` | `20`                   | Objects nested deeper become `[MaxDepth]`.                               |
 
-export default Greeting;
+### Exports
 
-```
+`REDACTED` (the default censor) and `DEFAULT_KEYS` (the built-in key list).
