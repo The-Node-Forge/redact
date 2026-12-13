@@ -77,6 +77,15 @@ describe('key-based redaction', () => {
     });
   });
 
+  it('allows keys that only match by suffix', () => {
+    expect(
+      redact({ dbPassword: 'p', apiToken: 't' }, { allow: ['dbPassword'] }),
+    ).toEqual({
+      dbPassword: 'p',
+      apiToken: REDACTED,
+    });
+  });
+
   it('redacts exact paths with wildcards', () => {
     const r = createRedactor({
       paths: ['user.email', 'req.headers.*', 'items.*.note'],
