@@ -102,7 +102,7 @@ const config: Config = {
     [
       'docusaurus-plugin-typedoc',
       {
-        entryPoints: ['../src/index.ts'],
+        entryPoints: ['../src/index.ts', '../src/pino.ts', '../src/winston.ts'],
         tsconfig: '../tsconfig.json',
         out: 'docs/api',
         includeVersion: true,
