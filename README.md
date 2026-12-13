@@ -1,282 +1,160 @@
 <div align="center">
-   
-# NPM-Template
- [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[Documentation](https://the-node-forge.github.io/npm-template/)
+# redact
 
- </div>
+[![npm](https://img.shields.io/npm/v/@the-node-forge/redact.svg)](https://www.npmjs.com/package/@the-node-forge/redact)
+[![CI](https://github.com/The-Node-Forge/redact/actions/workflows/ci.yaml/badge.svg)](https://github.com/The-Node-Forge/redact/actions/workflows/ci.yaml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to The-Node-Forge **npm-template**! This repository serves as a **template**
-for The Node Forge members to quickly scaffold a new **TypeScript-based NPM package**
-with built-in **linting, testing, documentation, and CI/CD**.
+[Documentation](https://the-node-forge.github.io/redact/)
 
----
+</div>
 
-# ✨ Getting Started
+Keep secrets and PII out of your logs. `redact` returns a deep copy of any value with
+sensitive fields and embedded secrets replaced, so you can log request bodies,
+headers, errors and config without leaking passwords, tokens or card numbers.
 
-To use this template, follow these steps:
+- **Zero dependencies**, ESM and CommonJS, full TypeScript types
+- Redacts by **key name** (`password`, `apiKey`, `Authorization`, `x-api-key`,
+  `dbPassword`, ...), by **path** (`req.headers.*`) and by **value** (JWTs, bearer
+  tokens, AWS / GitHub / Stripe / Slack / OpenAI / Anthropic / Google keys, private
+  keys, URL credentials, card numbers)
+- Optional PII detection: emails, US SSNs, IPv4 addresses
+- Handles circular references, errors (including `cause`), `Map`, `Set` and class
+  instances, and never mutates its input
+- Drop-in adapters for **pino** and **winston**
 
-1. **Create a new repo from this template** (GitHub → "Use this template").
-2. **Update `package.json`**:
-   - `"name"` → your package name, e.g. `@the-node-forge/my-package`.
-   - `"description"`, `"keywords"`, `"author"` and `"repository"`.
-3. **Update the package checks** in `tests/package/`:
-   - `exports.json` → the function names your package exports.
-   - `isolated.ts` → import from your package name, the way a consumer would.
-4. **Install dependencies and build**:
-   ```sh
-   npm install
-   npm run test:package
-   ```
+## Installation
 
-### 📦 Package layout
+```sh
+npm install @the-node-forge/redact
+```
 
-- Node **22+**, `"type": "module"`.
-- Builds both **ESM** (`dist/esm`) and **CommonJS** (`dist/cjs`) with an `exports`
-  map, so `import` and `require` both work and get the right types.
-- Use `.js` extensions in relative imports inside `src/` (`./greet.js`); TypeScript
-  checks this.
-- Add subpath exports (e.g. `./middleware/express`) to the `exports` map in
-  `package.json` with the same `import` / `require` shape.
+Requires Node.js 22 or later.
 
----
-
-## 📜 Available Scripts
-
-The `package.json` includes several useful scripts:
-
-| Script                  | Description                                  |
-| ----------------------- | -------------------------------------------- |
-| `npm run test`          | Runs Jest tests.                             |
-| `npm run test:watch`    | Runs Jest in watch mode.                     |
-| `npm run test:coverage` | Runs Jest with coverage report.              |
-| `npm run format`        | Formats the code using Prettier.             |
-| `npm run format:check`  | Checks if code follows Prettier formatting.  |
-| `npm run lint`          | Runs ESLint to check for issues.             |
-| `npm run lint:fix`      | Automatically fixes lint issues.             |
-| `npm run typecheck`     | Type-checks `src/` without emitting.         |
-| `npm run build`         | Builds ESM and CJS output into `dist/`.      |
-| `npm run test:package`  | Builds, packs and test-installs the tarball. |
-| `npm run docs:build`    | Builds documentation using Docusaurus.       |
-| `npm run docs:start`    | Runs Docusaurus locally for preview.         |
-| `npm run docs:clean`    | Cleans and rebuilds documentation.           |
-| `npm run docs:deploy`   | Deploys docs to GitHub Pages.                |
-
----
-
-# 📘 Documentation with Docusaurus
-
-This repository uses **Docusaurus** to generate project documentation. Documentation
-lives in the `docs/docs/` folder.
-
-## ✏️ Customizing Documentation
-
-## 1️⃣ Enable github pages for your repo
-
-- Start by going to this repo in github vselect settings > pages > (build and
-  development) > deploy from branch > gh-pages > /(root)
-
-## 2️⃣ Where to Edit Documentation
-
-#### 📂 **`docs/docusaurus.config.ts`**
-
-- remove any instance of /npm-template/ and add your /repo-name/
-- Edit baseUrl to match repo name /repo-name/.
-- Edit meta data to matcg your package details, comments left to help
-
-#### 📂 **`docs/docs/`**
-
-- Houses main documentation files.
-
-#### 📂 **`docs/docs/api/`**
-
-- **Autogenerated API documentation** from JSDoc comments. Generated at build time
-  and not committed.
-
-#### 📂 **`docs/docs/`**
-
-- 6 Guides written in Markdown, all need to be filled out.
-- API_REFERENCE, CHANGELOG, CODE_OF_CONDUCT, INSTALLATION, USAGE, intro.md (use
-  readme.md info)
-
-#### 📂 **`docs/static/PROJECTMARKDOWN.md`**
-
-- Add your project readme here, this is your documentation landing page
-
-#### 📂 **`docs/src/components/HomepageFeatures/index.tsx`**
-
-- Edit Documentation Splashpage.
-
----
-
-# 🛠️ Auto-Generating API Documentation
-
-This repository uses **JSDoc** to document code and generate API references
-automatically.
-
-## 🔍 How Auto Documentation Works
-
-- 📂 **`docs/docs/api/`** → Contains autogenerated documentation.
-- **JSDoc comments** inside TypeScript files provide function and class
-  documentation.
-- **Docusaurus and TypeDoc** process these comments into readable documentation.
-
-#### ✅ Example JSDoc Comment
+## Usage
 
 ```ts
-/**
- * Generates a unique package identifier based on package name and version.
- *
- * @param {string} packageName - The name of the NPM package.
- * @param {string} version - The package version (must follow SemVer: MAJOR.MINOR.PATCH).
- * @returns {string} A unique identifier in the format "packageName@version".
- * @throws {Error} Throws an error if the version is not in SemVer format.
- *
- * @example
- * const packageId = generatePackageIdentifier("my-awesome-package", "1.2.3");
- * console.log(packageId); // "my-awesome-package@1.2.3"
- */
+import { redact } from '@the-node-forge/redact';
 
-export function generatePackageIdentifier(
-  packageName: string,
-  version: string,
-): string {
-  const semverRegex = /^\d+\.\d+\.\d+$/;
-
-  if (!semverRegex.test(version)) {
-    throw new Error(
-      'Invalid version format. Must follow Semantic Versioning: MAJOR.MINOR.PATCH',
-    );
-  }
-
-  return `${packageName}@${version}`;
-}
+redact({
+  user: 'ada',
+  password: 'hunter2',
+  headers: { Authorization: 'Bearer eyJhbGciOi...' },
+  note: 'retrying with key AKIAIOSFODNN7EXAMPLE',
+});
+// {
+//   user: 'ada',
+//   password: '[REDACTED]',
+//   headers: { Authorization: '[REDACTED]' },
+//   note: 'retrying with key [REDACTED]'
+// }
 ```
 
-#### 🔄 Generating API Documentation
+Strings are scanned too, and only the secret part is replaced:
 
-To generate API documentation based on JSDoc comments, run:
+```ts
+import { redactString } from '@the-node-forge/redact';
 
-```sh
-npm run docs:build
+redactString('postgres://admin:s3cret@db:5432/app');
+// 'postgres://admin:[REDACTED]@db:5432/app'
+
+redactString('GET /callback?code=1&access_token=abc123');
+// 'GET /callback?code=1&access_token=[REDACTED]'
 ```
 
-This will create or update documentation inside `docs/docs/api/`.
+### Reuse a configured redactor
 
-To preview the changes, run:
+`createRedactor` compiles the options once. Use it on hot paths such as logging.
 
-```sh
-npm run docs:start
+```ts
+import { createRedactor } from '@the-node-forge/redact';
+
+const scrub = createRedactor({
+  keys: ['dob', /^internal/i],
+  paths: ['req.headers.*', 'items.*.note'],
+  detect: ['secrets', 'cards', 'email'],
+});
+
+scrub(payload);
+scrub.string(line);
 ```
 
-## 3️⃣ Building & Running Documentation
+### Options
 
-After you edit or majke any documentation changes you want to clean, and rebuild your
-docs
+| Option     | Type                                                            | Default                | Description                                                                     |
+| ---------- | --------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------- |
+| `keys`     | `(string \| RegExp)[]`                                          | `[]`                   | Extra sensitive keys. Strings match ignoring case, `-`, `_`, `.` and spaces.    |
+| `allow`    | `string[]`                                                      | `[]`                   | Default keys to stop redacting, e.g. `['session']`.                             |
+| `paths`    | `string[]`                                                      | `[]`                   | Exact dot paths to redact. `*` matches one segment; array indexes are segments. |
+| `detect`   | `('secrets' \| 'cards' \| 'email' \| 'ssn' \| 'ip')[] \| false` | `['secrets', 'cards']` | Patterns to look for inside strings. `false` turns string scanning off.         |
+| `patterns` | `RegExp[]`                                                      | `[]`                   | Extra patterns to redact inside strings.                                        |
+| `censor`   | `string \| (value, ctx) => unknown`                             | `'[REDACTED]'`         | Replacement. A function gets the original value and `{ key, path, pattern }`.   |
+| `maxDepth` | `number`                                                        | `20`                   | Objects nested deeper than this become `[MaxDepth]`.                            |
 
-To generate and preview documentation:
+A key is sensitive when it matches a default name (see `DEFAULT_KEYS`) or ends with
+`password`, `secret`, `token`, `apikey`, `privatekey`, `secretkey` or `accesskey`, so
+`githubToken` and `stripeSecretKey` are caught while `tokenCount` and `secretary` are
+not. Values under sensitive keys are replaced whole, unless they are `null` or
+`undefined`.
 
-```sh
-npm run docs:clean   # rm -rf docs/build and runs build
-npm run docs:start   # Run the docs locally
+### Partial masking
+
+```ts
+const r = createRedactor({
+  censor: (value) => `****${String(value).slice(-4)}`,
+});
+
+r({ cardNumber: '4242424242424242' }); // { cardNumber: '****4242' }
 ```
 
-- Open **`http://localhost:3000/`** to view the site.
+### Special values
 
-#### To deploy to GitHub Pages:
+- Circular references become `'[Circular]'`.
+- Errors become plain objects with `name`, `message`, `stack`, `cause` and their own
+  properties, all redacted.
+- `Map` and `Set` are copied with redacted values; class instances are copied as
+  plain objects.
+- `Date`, `RegExp`, `Buffer` and typed arrays pass through unchanged.
 
-Your Docusaurus docs will build to github pages on push to main. Make sure all docs
-are filled out for a properly scaffolded documention gh-page
+## Logger adapters
 
----
+### pino
 
-## 🛠️ Code Quality & Formatting
+```ts
+import pino from 'pino';
+import { pinoRedact } from '@the-node-forge/redact/pino';
 
-This template includes **ESLint** and **Prettier** to enforce code quality.
+const logger = pino({ ...pinoRedact() });
 
-### 🛠️ ESLint Configuration
-
-- Enforces best practices and TypeScript rules.
-- Ignores everything in `/docs/` (Docusaurus files).
-- Auto-fixes issues using:
-  ```sh
-  npm run lint:fix
-  ```
-
-### 🔧 Prettier Configuration
-
-- Formats the code automatically.
-- Enforces consistent spacing, semicolons, and line breaks.
-
-To apply formatting:
-
-```sh
-npm run format
+logger.info({ password: 'p', user: 'ada' }, 'login with ghp_...');
+// {"password":"[REDACTED]","user":"ada","msg":"login with [REDACTED]",...}
 ```
 
----
+`pinoRedact` sets `formatters.log` and `hooks.logMethod`. If you already use either,
+call `createRedactor` inside your own.
 
-## ⚖️ Continuous Integration (CI)
+### winston
 
-### 🔄 What CI Does (`.github/workflows/ci.yaml`)
+```ts
+import winston from 'winston';
+import { winstonRedact } from '@the-node-forge/redact/winston';
 
-Runs on every pull request and on pushes to `main`, on Node 22 and 24. CI only
-**checks**; it never commits to your branch. Run `npm run format` and
-`npm run lint:fix` locally before pushing.
+const logger = winston.createLogger({
+  format: winston.format.combine(winstonRedact(), winston.format.json()),
+  transports: [new winston.transports.Console()],
+});
+```
 
-| Step                   | Purpose                                               |
-| ---------------------- | ----------------------------------------------------- |
-| ✅ **Format / Lint**   | `prettier --check` and `eslint`.                      |
-| ✅ **Typecheck**       | `tsc --noEmit`.                                       |
-| ✅ **Check for Tests** | Fails if there are no test files.                     |
-| ✅ **Run Jest Tests**  | Unit tests with coverage (uploaded as an artifact).   |
-| ✅ **Audit**           | Fails on high-severity advisories in runtime deps.    |
-| ✅ **Verify Tarball**  | Packs the package and test-installs it as a consumer. |
-| ✅ **Docs Build**      | Makes sure the Docusaurus site still builds.          |
+Put `winstonRedact()` first in `combine()` so later formats only see redacted data.
 
-CodeQL (`codeql.yaml`) scans the code on pull requests, on `main`, and weekly.
+Both adapters take the same options as `createRedactor`.
 
----
+## Limits
 
-## 🚀 Publishing (`.github/workflows/publish.yaml`)
+Pattern matching catches well-known secret formats, not every secret. Treat `redact`
+as a safety net and keep sensitive values out of logs by design where you can.
 
-Publishing uses **npm trusted publishing** (OIDC) with provenance, so no npm token is
-stored in the repo.
+## License
 
-**One-time setup:** the first version has to be published by hand
-(`npm publish --access public`). Then on npmjs.com open the package → Settings →
-Trusted Publisher → GitHub Actions, and enter organization `The-Node-Forge`, your
-repository name, and workflow `publish.yaml`.
-
-**Each release:**
-
-1. Bump `version` in `package.json` and add a `### vX.Y.Z - YYYY-MM-DD` entry to
-   `docs/docs/CHANGELOG.md`; merge to `main`.
-2. Tag and push:
-   ```sh
-   git tag v1.2.0 && git push origin v1.2.0
-   ```
-
-The workflow checks the tag matches `package.json` and is on `main`, runs the tests,
-publishes to npm, and creates a GitHub release from the changelog entry. Tags with a
-prerelease suffix (`v1.2.0-beta.1`) publish under the `next` dist-tag.
-
----
-
-## 🌟 Final Checklist for New Repos
-
-✔ **Update `package.json`** and `tests/package/`  
-✔ **Modify documentation** in `docs/`  
-✔ **Enable GitHub Pages** (deploy from the `gh-pages` branch)  
-✔ **Set up npm trusted publishing** after the first publish  
-✔ **Run tests before committing** (`npm run test`)  
-✔ **Ensure CI passes before merging**
-
----
-
-## 💡 Need Help?
-
-If you run into any issues, reach out to **The Node Forge team** on GitHub!
-
-Happy coding! 🚀
+MIT
