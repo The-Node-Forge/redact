@@ -1,7 +1,7 @@
 {
-  "name": "@the-node-forge/my-npm-package",
-  "version": "1.0.0",
-  "description": "A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development",
+  "name": "@the-node-forge/redact",
+  "version": "0.1.0",
+  "description": "Deep-redact secrets and PII from objects and strings before they reach your logs. Zero dependencies, with pino and winston adapters.",
   "type": "module",
   "exports": {
     ".": {
@@ -42,16 +42,26 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/The-Node-Forge/npm-template.git"
+    "url": "git+https://github.com/The-Node-Forge/redact.git"
   },
   "keywords": [
-    "express",
-    "typescript",
-    "npm-package"
+    "redact",
+    "redaction",
+    "mask",
+    "sanitize",
+    "pii",
+    "secrets",
+    "logging",
+    "logger",
+    "pino",
+    "winston",
+    "gdpr",
+    "security",
+    "typescript"
   ],
   "author": {
-    "name": "your name",
-    "url": "https://github.com/your-name"
+    "name": "Lanny MacMillan",
+    "url": "https://github.com/Lanny-MacMillan"
   },
   "license": "MIT",
   "engines": {
@@ -80,5 +90,9 @@
     "typedoc": "^0.27.6",
     "typedoc-plugin-markdown": "^4.4.1",
     "typescript": "^5.7.3"
+  },
+  "homepage": "https://the-node-forge.github.io/redact/",
+  "bugs": {
+    "url": "https://github.com/The-Node-Forge/redact/issues"
   }
 }
